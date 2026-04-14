@@ -51,17 +51,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Smooth scroll for CTA buttons
+    // Smooth scroll for CTA buttons - only for buttons, not links
     const ctaButtons = document.querySelectorAll('.cta-button');
     ctaButtons.forEach(button => {
-        button.addEventListener('click', (e) => {
-            e.preventDefault();
-            // Scroll to CTA section or open registration
-            const ctaSection = document.querySelector('.cta-section');
-            if (ctaSection) {
-                ctaSection.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+        // Only add click handler if it's an actual button element, not a link
+        if (button.tagName === 'BUTTON') {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Scroll to CTA section or open registration
+                const ctaSection = document.querySelector('.cta-section');
+                if (ctaSection) {
+                    ctaSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
     });
 
     // Intersection Observer for fade-in animations
