@@ -7,6 +7,29 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-text">Captains</span>
+                <span class="logo-accent">Summit</span>
+            </div>
+
+            <ul class="navbar-menu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#agenda" class="nav-link">Agenda</a></li>
+                <li><a href="#speakers" class="nav-link">Speakers</a></li>
+                <li><a href="/register" class="nav-link">Register</a></li>
+            </ul>
+
+            <button class="navbar-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
     <!-- HERO SECTION -->
     <section class="hero">
         <div class="hero-background">
@@ -19,7 +42,7 @@
         <div class="hero-content">
             <h1 class="hero-title">Captains<br>Summit<br>2026</h1>
             <p class="hero-tagline">Where Leaders Converge</p>
-            <button class="cta-button primary">Register Now</button>
+            <a href="/register" class="cta-button primary">Register Now</a>
         </div>
 
         <div class="scroll-indicator">
@@ -29,7 +52,7 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section class="about">
+    <section class="about" id="about">
         <div class="about-content">
             <h2 class="section-title">A Global Movement</h2>
             <p class="about-description">
@@ -55,7 +78,7 @@
     </section>
 
     <!-- AGENDA SECTION -->
-    <section class="agenda">
+    <section class="agenda" id="agenda">
         <h2 class="section-title">Five Days of Excellence</h2>
         
         <div class="agenda-timeline">
@@ -92,7 +115,7 @@
     </section>
 
     <!-- SPEAKERS SECTION -->
-    <section class="speakers">
+    <section class="speakers" id="speakers">
         <h2 class="section-title">Meet the Captains</h2>
         <p class="section-subtitle">AWS Heroes, Experts, and Community Leaders</p>
 
@@ -124,11 +147,11 @@
     </section>
 
     <!-- CTA SECTION -->
-    <section class="cta-section">
+    <section class="cta-section" id="cta">
         <div class="cta-content">
             <h2 class="cta-title">Be Part of a Global Movement</h2>
             <p class="cta-description">Join 1000+ leaders shaping the future of cloud technology</p>
-            <button class="cta-button primary large">Register Now</button>
+            <a href="/register" class="cta-button primary large">Register Now</a>
         </div>
     </section>
 

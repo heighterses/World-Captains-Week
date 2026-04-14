@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Captains Summit 2026</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-logo">
+                <span class="logo-text">Captains</span>
+                <span class="logo-accent">Summit</span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="/#about" class="nav-link">About</a></li>
+                <li><a href="/#agenda" class="nav-link">Agenda</a></li>
+                <li><a href="/#speakers" class="nav-link">Speakers</a></li>
+                <li><a href="/register" class="nav-link active">Register</a></li>
+            </ul>
+
+            <button class="navbar-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- REGISTER SECTION -->
+    <section class="register-section">
+        <div class="register-background">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            <div class="glow-orb orb-3"></div>
+            <div class="gradient-mesh"></div>
+        </div>
+
+        <div class="register-container">
+            <!-- Left Panel: Info -->
+            <div class="register-info">
+                <h1 class="register-title">Join the<br>Summit</h1>
+                <p class="register-subtitle">Be part of a global movement of cloud leaders</p>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">🌍</div>
+                        <h3>Global Community</h3>
+                        <p>Connect with 1000+ leaders from 50+ countries</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🚀</div>
+                        <h3>5 Days of Learning</h3>
+                        <p>Deep dive into cloud, AI/ML, DevOps & Security</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🤝</div>
+                        <h3>Network & Grow</h3>
+                        <p>Meet AWS Heroes and industry experts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Form -->
+            <div class="register-form-wrapper">
+                <form id="registerForm" class="register-form">
+                    <h2>Your Details</h2>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName"
+                            placeholder="Full name"
+                            class="form-input"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            placeholder="Email address"
+                            class="form-input"
+                            required
+                        >
+                    </div>
+
+                    <!-- Company -->
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="company" 
+                            name="company"
+                            placeholder="Company"
+                            class="form-input"
+                        >
+                    </div>
+
+                    <!-- Role -->
+                    <div class="form-group">
+                        <select id="role" name="role" class="form-input">
+                            <option value="">Select your role</option>
+                            <option value="architect">Cloud Architect</option>
+                            <option value="engineer">Software Engineer</option>
+                            <option value="devops">DevOps Engineer</option>
+                            <option value="security">Security Expert</option>
+                            <option value="manager">Engineering Manager</option>
+                            <option value="leader">Technical Leader</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="form-group">
+                        <select id="country" name="country" class="form-input">
+                            <option value="">Select country</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                            <option value="IN">India</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="JP">Japan</option>
+                            <option value="SG">Singapore</option>
+                            <option value="BR">Brazil</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Interests -->
+                    <div class="form-group">
+                        <label class="interests-label">Areas of Interest</label>
+                        <div class="interests-grid">
+                            <label class="interest-checkbox">
+                                <input type="checkbox" name="interests" value="cloud">
+                                <span>Cloud Architecture</span>
+                            </label>
+                            <label class="interest-checkbox">
+                                <input type="checkbox" name="interests" value="ai">
+                                <span>AI & Machine Learning</span>
+                            </label>
+                            <label class="interest-checkbox">
+                                <input type="checkbox" name="interests" value="devops">
+                                <span>DevOps & Automation</span>
+                            </label>
+                            <label class="interest-checkbox">
+                                <input type="checkbox" name="interests" value="security">
+                                <span>Security & Compliance</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-button">
+                        <span>Complete Registration</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message hidden">
+                        <p>✓ Registration successful! Welcome to Captains Summit 2026</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="error-message hidden">
+                        <p id="errorText"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='register.js') }}"></script>
+</body>
+</html>
