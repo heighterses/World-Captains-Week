@@ -1,92 +1,102 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('eventForm');
-    const successMessage = document.getElementById('successMessage');
-
-    // Set default date to today
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('startDate').value = today;
-    document.getElementById('endDate').value = today;
-
-    // Set default time
-    document.getElementById('startTime').value = '09:00';
-    document.getElementById('endTime').value = '17:00';
-
-    // Set default timezone
-    document.getElementById('timezone').value = 'UTC';
-
-    // Form submission
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const formData = {
-            eventName: document.getElementById('eventName').value,
-            startDate: document.getElementById('startDate').value,
-            startTime: document.getElementById('startTime').value,
-            endDate: document.getElementById('endDate').value,
-            endTime: document.getElementById('endTime').value,
-            timezone: document.getElementById('timezone').value,
-            location: document.getElementById('location').value,
-            description: document.getElementById('description').value,
-            ticketPrice: parseFloat(document.getElementById('ticketPrice').value) || 0,
-            capacity: document.getElementById('capacity').value ? parseInt(document.getElementById('capacity').value) : null,
-            requireApproval: document.getElementById('requireApproval').checked
-        };
-
-        try {
-            const response = await fetch('/api/create-event', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            });
-
-            if (response.ok) {
-                const result = await response.json();
-                showSuccess();
-                form.reset();
-                
-                // Reset defaults
-                document.getElementById('startDate').value = today;
-                document.getElementById('endDate').value = today;
-                document.getElementById('startTime').value = '09:00';
-                document.getElementById('endTime').value = '17:00';
-                document.getElementById('timezone').value = 'UTC';
-                document.getElementById('ticketPrice').value = '0';
-            } else {
-                const error = await response.json();
-                alert('Error: ' + (error.error || 'Failed to create event'));
+    // Smooth scroll for CTA buttons
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    ctaButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Scroll to CTA section or open registration
+            const ctaSection = document.querySelector('.cta-section');
+            if (ctaSection) {
+                ctaSection.scrollIntoView({ behavior: 'smooth' });
             }
-        } catch (error) {
-            console.error('Error:', error);
-            alert('An error occurred. Please try again.');
+        });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe sections for animation
+    const sections = document.querySelectorAll('.about, .agenda, .speakers, .cta-section');
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'all 0.8s ease-out';
+        observer.observe(section);
+    });
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero-background');
+        if (hero) {
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
         }
     });
 
-    function showSuccess() {
-        successMessage.classList.remove('hidden');
-        setTimeout(() => {
-            successMessage.classList.add('hidden');
-        }, 4000);
+    // Add hover glow effect to stat cards
+    const statCards = document.querySelectorAll('.stat-card');
+    statCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.boxShadow = '0 20px 40px rgba(255, 107, 53, 0.3)';
+        });
+        card.addEventListener('mouseleave', function() {
+            this.style.boxShadow = 'none';
+        });
+    });
+
+    // Animate numbers on scroll
+    const animateNumbers = () => {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(number => {
+            const finalValue = parseInt(number.textContent);
+            let currentValue = 0;
+            const increment = finalValue / 30;
+
+            const counter = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= finalValue) {
+                    number.textContent = finalValue + (number.textContent.includes('+') ? '+' : '');
+                    clearInterval(counter);
+                } else {
+                    number.textContent = Math.floor(currentValue) + (number.textContent.includes('+') ? '+' : '');
+                }
+            }, 30);
+        });
+    };
+
+    // Trigger number animation when stats section is visible
+    const statsSection = document.querySelector('.stats-grid');
+    if (statsSection) {
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        statsObserver.observe(statsSection);
     }
 
-    // Input focus animations
-    const inputs = document.querySelectorAll('.input-field');
-    inputs.forEach(input => {
-        input.addEventListener('focus', function() {
-            this.parentElement.style.transform = 'scale(1.01)';
+    // Smooth scroll indicator fade out
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+    if (scrollIndicator) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const opacity = Math.max(0, 1 - scrolled / 300);
+            scrollIndicator.style.opacity = opacity;
         });
-
-        input.addEventListener('blur', function() {
-            this.parentElement.style.transform = 'scale(1)';
-        });
-    });
-
-    // Smooth transitions for toggles
-    const toggles = document.querySelectorAll('.toggle-input');
-    toggles.forEach(toggle => {
-        toggle.addEventListener('change', function() {
-            this.style.transition = 'all 0.3s ease';
-        });
-    });
+    }
 });
