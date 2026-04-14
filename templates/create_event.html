@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captains Summit 2026 — Create Event</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel: Visual Design -->
+        <div class="visual-panel">
+            <div class="visual-content">
+                <div class="abstract-shape shape-1"></div>
+                <div class="abstract-shape shape-2"></div>
+                <div class="abstract-shape shape-3"></div>
+                
+                <div class="visual-text">
+                    <h1 class="summit-title">Captains<br>Summit<br>2026</h1>
+                    <p class="summit-subtitle">Where leaders converge</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Form -->
+        <div class="form-panel">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Create Your Event</h2>
+                    <p>Shape the future of global leadership</p>
+                </div>
+
+                <form id="eventForm" class="event-form">
+                    <!-- Event Name -->
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="eventName" 
+                            name="eventName" 
+                            placeholder="Event name"
+                            value="Captains Summit 2026"
+                            class="input-field"
+                        >
+                    </div>
+
+                    <!-- Date & Time Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input 
+                                type="date" 
+                                id="startDate" 
+                                name="startDate"
+                                class="input-field"
+                            >
+                            <span class="field-hint">Start date</span>
+                        </div>
+                        <div class="form-group">
+                            <input 
+                                type="time" 
+                                id="startTime" 
+                                name="startTime"
+                                class="input-field"
+                            >
+                            <span class="field-hint">Time</span>
+                        </div>
+                    </div>
+
+                    <!-- End Date & Time Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input 
+                                type="date" 
+                                id="endDate" 
+                                name="endDate"
+                                class="input-field"
+                            >
+                            <span class="field-hint">End date</span>
+                        </div>
+                        <div class="form-group">
+                            <input 
+                                type="time" 
+                                id="endTime" 
+                                name="endTime"
+                                class="input-field"
+                            >
+                            <span class="field-hint">Time</span>
+                        </div>
+                    </div>
+
+                    <!-- Timezone -->
+                    <div class="form-group">
+                        <select id="timezone" name="timezone" class="input-field">
+                            <option value="">Select timezone</option>
+                            <option value="UTC">UTC</option>
+                            <option value="EST">Eastern (EST)</option>
+                            <option value="CST">Central (CST)</option>
+                            <option value="MST">Mountain (MST)</option>
+                            <option value="PST">Pacific (PST)</option>
+                            <option value="GMT">GMT</option>
+                            <option value="CET">Central European (CET)</option>
+                            <option value="IST">India Standard (IST)</option>
+                            <option value="JST">Japan Standard (JST)</option>
+                            <option value="AEST">Australian Eastern (AEST)</option>
+                        </select>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="location" 
+                            name="location"
+                            placeholder="Location (virtual or physical)"
+                            class="input-field"
+                        >
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <textarea 
+                            id="description" 
+                            name="description"
+                            placeholder="Event description"
+                            class="input-field textarea-field"
+                            rows="4"
+                        ></textarea>
+                    </div>
+
+                    <!-- Ticket Price -->
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input 
+                                type="number" 
+                                id="ticketPrice" 
+                                name="ticketPrice"
+                                placeholder="0"
+                                min="0"
+                                step="0.01"
+                                class="input-field price-input"
+                                value="0"
+                            >
+                        </div>
+                        <span class="field-hint">Ticket price (0 = Free)</span>
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="form-group">
+                        <input 
+                            type="number" 
+                            id="capacity" 
+                            name="capacity"
+                            placeholder="Capacity (unlimited if empty)"
+                            min="1"
+                            class="input-field"
+                        >
+                    </div>
+
+                    <!-- Toggles -->
+                    <div class="form-toggles">
+                        <label class="toggle-label">
+                            <input 
+                                type="checkbox" 
+                                id="requireApproval" 
+                                name="requireApproval"
+                                class="toggle-input"
+                            >
+                            <span class="toggle-text">Require approval for registrations</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-button">
+                        <span>Create Event</span>
+                        <span class="button-icon">→</span>
+                    </button>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message hidden">
+                        <p>Event created successfully</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
