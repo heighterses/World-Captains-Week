@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Black background -->
+  <rect width="1024" height="1024" fill="#000000"/>
+  
+  <!-- AWS Cube - Top face (lighter yellow) -->
+  <polygon points="512,230 180,380 180,380 512,530 844,380 844,380" fill="#FFA500"/>
+  
+  <!-- AWS Cube - Left face (medium yellow) -->
+  <polygon points="180,380 180,900 512,1050 512,530" fill="#FF9900"/>
+  
+  <!-- AWS Cube - Right face (darker yellow/orange) -->
+  <polygon points="512,530 512,1050 844,900 844,380" fill="#FF8C00"/>
+</svg>
