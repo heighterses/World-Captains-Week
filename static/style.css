@@ -107,6 +107,7 @@ body {
 
 .nav-link:hover {
     color: var(--text-primary);
+    text-decoration: none;
 }
 
 .nav-link:hover::after {
@@ -115,6 +116,7 @@ body {
 
 .nav-link.active {
     color: var(--accent-orange);
+    text-decoration: none;
 }
 
 .nav-link.active::after {
@@ -256,6 +258,8 @@ body {
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-block;
 }
 
 .cta-button.primary {
@@ -263,20 +267,24 @@ body {
     color: white;
     box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
     animation: fadeInUp 1s ease-out 0.4s both;
+    text-decoration: none;
 }
 
 .cta-button.primary:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 48px rgba(255, 107, 53, 0.5);
+    text-decoration: none;
 }
 
 .cta-button.primary:active {
     transform: translateY(-2px);
+    text-decoration: none;
 }
 
 .cta-button.large {
     padding: 18px 50px;
     font-size: 18px;
+    text-decoration: none;
 }
 
 @keyframes fadeInDown {
